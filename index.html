@@ -1,0 +1,1404 @@
+# jurnal-ramadhan-kelas-3ok<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>e-Jurnal Ramadhan Premium 2026</title>
+    
+    <!-- Framework CSS & Icons (Premium) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        gold: '#FFD700',
+                        cosmic: '#0F172A',
+                        glass: 'rgba(255, 255, 255, 0.1)'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- VISUALISASI KELAS DUNIA (COSMIC THEME) --- */
+        body {
+            background: radial-gradient(circle at bottom, #1e1b4b 0%, #020617 100%);
+            overflow-x: hidden;
+            color: white;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Elemen Langit */
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle var(--duration) infinite ease-in-out; opacity: 0; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 8px white; } }
+
+        .shooting-star {
+            position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; background: #fff; border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.1), 0 0 0 8px rgba(255,255,255,0.1), 0 0 20px rgba(255,255,255,1);
+            animation: shoot 4s linear infinite; opacity: 0;
+        }
+        .shooting-star::before {
+            content: ''; position: absolute; top: 50%; transform: translateY(-50%); width: 200px; height: 1px;
+            background: linear-gradient(90deg, #fff, transparent);
+        }
+        @keyframes shoot {
+            0% { transform: rotate(315deg) translateX(0); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: rotate(315deg) translateX(-800px); opacity: 0; }
+        }
+
+        /* Glassmorphism Premium */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+        
+        .glass-input {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            background: rgba(0, 0, 0, 0.5);
+            border-color: #FBBF24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.1);
+        }
+
+        /* Style Khusus Tombol Role */
+        .role-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 12px;
+            color: #94a3b8;
+        }
+        .role-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .role-btn.active {
+            background: rgba(251, 191, 36, 0.15);
+            border-color: #FBBF24;
+            color: #FBBF24;
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.1);
+        }
+        
+        /* Fix Select Icon */
+        select { appearance: none; -webkit-appearance: none; -moz-appearance: none; }
+
+        /* Custom UI Elements */
+        .planet { position: absolute; border-radius: 50%; animation: float 10s infinite ease-in-out; }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+        .hidden { display: none !important; }
+
+        @media print {
+            body * { visibility: hidden; }
+            #report-card-modal, #report-card-modal * { visibility: visible; }
+            #report-card-modal { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: white; color: black; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-sans selection:bg-amber-500 selection:text-black">
+
+    <!-- --- BACKGROUND LAYER --- -->
+    <div id="background-layer" class="fixed inset-0 -z-10 pointer-events-none">
+        <div class="absolute top-12 right-6 md:right-20 animate-float">
+             <svg width="100" height="100" viewBox="0 0 24 24" fill="none" class="drop-shadow-[0_0_30px_rgba(251,191,36,0.6)]">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#FBBF24" fill-opacity="0.9" stroke="#F59E0B" stroke-width="0.5"></path>
+            </svg>
+        </div>
+        <div class="planet w-20 h-20 bg-gradient-to-br from-indigo-600 to-purple-900 top-24 left-10 opacity-60 blur-[1px]" style="animation-delay: 0s;"></div>
+        <div class="planet w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-800 bottom-32 right-12 opacity-50 blur-[1px]" style="animation-delay: 2s;"></div>
+        <div class="planet w-32 h-32 bg-gradient-to-br from-blue-900 to-slate-900 bottom-10 left-[-20px] opacity-40 blur-[2px]" style="animation-delay: 4s;"></div>
+        <div id="shooting-stars"></div>
+        <div id="twinkling-stars"></div>
+    </div>
+
+    <!-- --- APP CONTAINER --- -->
+    <main class="flex-grow container mx-auto px-4 py-6 relative z-10 flex flex-col justify-center min-h-screen">
+        
+        <!-- === HALAMAN LOGIN === -->
+        <section id="login-view" class="w-full max-w-md mx-auto transition-all duration-500">
+            <div class="glass-card rounded-3xl p-8 text-center relative overflow-hidden group hover:border-amber-500/30 transition-all">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-70"></div>
+                
+                <div class="mb-8 relative">
+                    <div class="absolute inset-0 bg-amber-500 blur-[40px] opacity-20 rounded-full"></div>
+                    <!-- LOGO -->
+                    <img id="school-logo-display" src="" alt="Logo" class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-amber-500/30 shadow-2xl object-cover bg-black/20 p-2 relative z-10">
+                    <h1 id="school-name-display" class="text-2xl font-bold text-white tracking-wide leading-tight mt-4"></h1>
+                    <p id="school-tagline-display" class="text-amber-200/80 text-xs italic mt-1 font-light tracking-wider"></p>
+                </div>
+
+                <div class="space-y-5 text-left">
+                    <!-- ROLE SELECTION KEREN -->
+                    <div>
+                        <label class="text-[10px] text-gray-400 uppercase tracking-widest font-bold ml-1 mb-2 block">Pilih Akses Masuk</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" onclick="app.setRole('student')" id="role-student" class="role-btn active">
+                                <i class="fas fa-user-graduate text-2xl mb-1"></i>
+                                <span class="text-xs font-bold">Siswa</span>
+                            </button>
+                            <button type="button" onclick="app.setRole('teacher')" id="role-teacher" class="role-btn">
+                                <i class="fas fa-chalkboard-user text-2xl mb-1"></i>
+                                <span class="text-xs font-bold">Guru</span>
+                            </button>
+                            <button type="button" onclick="app.setRole('parent')" id="role-parent" class="role-btn">
+                                <i class="fas fa-users text-2xl mb-1"></i>
+                                <span class="text-xs font-bold">Ortu</span>
+                            </button>
+                        </div>
+                        <input type="hidden" id="login-role" value="student">
+                    </div>
+
+                    <div>
+                        <label id="lbl-username" class="text-[10px] text-gray-400 uppercase tracking-widest font-bold ml-1">ID Siswa / Nama</label>
+                        <div class="relative mt-1">
+                            <i class="fas fa-user absolute left-4 top-3.5 text-amber-500/70 text-sm"></i>
+                            <input type="text" id="login-username" placeholder="Contoh: S-1234 atau Budi" 
+                                class="w-full glass-input rounded-xl pl-10 pr-4 py-3 text-sm outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] text-gray-400 uppercase tracking-widest font-bold ml-1">Kata Sandi</label>
+                        <div class="relative mt-1">
+                            <i class="fas fa-lock absolute left-4 top-3.5 text-amber-500/70 text-sm"></i>
+                            <input type="password" id="login-password" placeholder="••••••••" 
+                                class="w-full glass-input rounded-xl pl-10 pr-10 py-3 text-sm outline-none">
+                            <i onclick="app.togglePasswordVisibility('login-password')" class="fas fa-eye absolute right-4 top-3.5 text-gray-400 cursor-pointer hover:text-white transition"></i>
+                        </div>
+                    </div>
+
+                    <button onclick="app.login()" class="w-full bg-gradient-to-r from-amber-500 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-black font-bold py-3.5 rounded-xl shadow-[0_0_25px_rgba(251,191,36,0.4)] transform transition active:scale-95 flex items-center justify-center gap-2 mt-6">
+                        <span>Masuk Aplikasi</span>
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+
+                <div class="mt-8 pt-4 border-t border-white/5">
+                    <p class="text-[10px] text-gray-500 mb-2 uppercase tracking-wide">Demo Credentials</p>
+                    <div class="flex flex-wrap justify-center gap-2 text-[9px] text-gray-400">
+                        <span class="bg-white/5 px-2 py-1 rounded border border-white/5">Guru: admin/admin</span>
+                        <span class="bg-white/5 px-2 py-1 rounded border border-white/5">Siswa: 123 (Default)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FOOTER CUSTOMIZABLE -->
+            <footer class="mt-6 text-center text-[10px] text-gray-600">
+                <span id="footer-text-display">© 2026 e-Jurnal Ramadhan Premium | Dian Didaktika Islamic School</span>
+            </footer>
+        </section>
+
+        <!-- === DASHBOARD UTAMA === -->
+        <section id="dashboard-view" class="hidden w-full max-w-6xl mx-auto transition-opacity duration-500">
+            <!-- Navbar -->
+            <nav class="glass-card rounded-2xl p-3 md:p-4 mb-6 flex justify-between items-center sticky top-2 z-50 bg-[#020617]/80 backdrop-blur-xl">
+                <div class="flex items-center gap-3">
+                    <img id="nav-logo" src="" class="w-9 h-9 rounded-full border border-amber-500/50 p-0.5 object-cover">
+                    <div>
+                        <h2 class="font-bold text-white text-sm md:text-base leading-tight">e-Jurnal Ramadhan</h2>
+                        <p id="user-greeting" class="text-[10px] md:text-xs text-amber-400">Assalamu'alaikum</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 md:gap-5">
+                    <div id="date-display" class="hidden md:block text-right border-r border-white/10 pr-4">
+                        <p class="text-[10px] text-gray-400 uppercase tracking-wider">Tanggal Hijriah</p>
+                        <p class="text-sm font-semibold text-white animate-pulse-slow" id="hijri-date-dynamic">Loading...</p>
+                    </div>
+                    <button onclick="app.logout()" class="bg-red-500/10 hover:bg-red-500/30 text-red-400 p-2 rounded-lg transition border border-red-500/20" title="Keluar">
+                        <i class="fas fa-power-off"></i>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- ================= KONTEN GURU (ADMIN) ================= -->
+            <div id="teacher-content" class="hidden space-y-6">
+                <!-- Action Bar Premium -->
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="app.backupData()" class="glass-card px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-blue-600/20 border-l-4 border-blue-500 transition">
+                        <i class="fas fa-cloud-download-alt text-blue-400 text-xl"></i>
+                        <div class="text-left">
+                            <h4 class="text-xs font-bold text-white">Backup Data</h4>
+                            <p class="text-[10px] text-gray-400">Simpan JSON</p>
+                        </div>
+                    </button>
+                    <label class="glass-card px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-green-600/20 border-l-4 border-green-500 transition cursor-pointer">
+                        <i class="fas fa-cloud-upload-alt text-green-400 text-xl"></i>
+                        <div class="text-left">
+                            <h4 class="text-xs font-bold text-white">Restore Data</h4>
+                            <p class="text-[10px] text-gray-400">Upload JSON</p>
+                        </div>
+                        <input type="file" id="restore-file" class="hidden" onchange="app.restoreData(this)">
+                    </label>
+                     <button onclick="document.getElementById('settings-modal').classList.remove('hidden')" class="glass-card px-6 py-3 rounded-xl flex items-center gap-3 hover:bg-purple-600/20 border-l-4 border-purple-500 transition ml-auto">
+                        <i class="fas fa-cog text-purple-400 text-xl"></i>
+                        <div class="text-left">
+                            <h4 class="text-xs font-bold text-white">Pengaturan</h4>
+                            <p class="text-[10px] text-gray-400">Sekolah, Logo & Footer</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Stats & Quick Add -->
+                <div class="grid md:grid-cols-12 gap-6">
+                    <div class="md:col-span-8 glass-card p-6 rounded-2xl">
+                        <h3 class="text-base font-bold mb-4 border-b border-white/10 pb-2 flex justify-between">
+                            <span>Monitoring & Kredensial Siswa</span>
+                            <span class="text-xs font-normal text-amber-400" id="total-students-display">0 Siswa</span>
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="text-gray-400 border-b border-white/10 text-xs uppercase bg-black/20">
+                                    <tr>
+                                        <th class="p-3">Siswa</th>
+                                        <th class="p-3">Kls</th>
+                                        <th class="p-3">Kredensial (ID / Ortu)</th>
+                                        <th class="p-3">Status</th>
+                                        <th class="p-3 text-center">Poin</th>
+                                        <th class="p-3 text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="teacher-journal-list" class="divide-y divide-white/5"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="md:col-span-4 space-y-4">
+                        <div class="glass-card p-6 rounded-2xl border border-white/10">
+                            <h3 class="text-sm font-bold mb-3 text-amber-400 border-b border-white/10 pb-2">
+                                <i class="fas fa-user-plus mr-2"></i>Tambah Siswa
+                            </h3>
+                            <div class="space-y-2">
+                                <input type="text" id="bulk-class" placeholder="Kelas (misal: 1A)" class="glass-input w-full rounded-lg p-2 text-sm">
+                                <textarea id="bulk-students" rows="3" placeholder="Nama Siswa (Satu nama per baris)" class="glass-input w-full rounded-lg p-2 text-sm"></textarea>
+                                
+                                <!-- CHECKBOX RESET MODE -->
+                                <label class="flex items-center gap-2 text-xs text-red-400 mt-2 cursor-pointer hover:text-red-300 transition-colors p-2 rounded bg-red-900/10 border border-red-500/20">
+                                    <input type="checkbox" id="reset-mode" class="accent-red-500 w-4 h-4 rounded cursor-pointer">
+                                    <span class="font-bold">Hapus semua data siswa lama (Reset)</span>
+                                </label>
+
+                                <button id="btn-generate" onclick="app.addStudentsBulk()" class="w-full bg-blue-600 hover:bg-blue-500 text-white py-2.5 rounded-lg text-xs font-bold transition shadow-lg mt-2">
+                                    Generate Akun
+                                </button>
+                            </div>
+                        </div>
+                         <button onclick="app.generateReports()" class="w-full glass-card p-4 rounded-xl text-left hover:bg-white/5 transition flex items-center gap-3">
+                            <div class="bg-amber-500/20 p-2 rounded-lg"><i class="fas fa-file-csv text-amber-400"></i></div>
+                            <div>
+                                <h4 class="text-sm font-bold">Download CSV</h4>
+                                <p class="text-[10px] text-gray-400">Laporan Lengkap</p>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= KONTEN SISWA ================= -->
+            <div id="student-content" class="hidden grid md:grid-cols-12 gap-6">
+                <!-- Sidebar Profile -->
+                <div class="md:col-span-4 lg:col-span-3 glass-card p-5 rounded-2xl h-fit sticky top-24">
+                    <div class="text-center mb-6">
+                        <div class="w-20 h-20 mx-auto bg-gradient-to-tr from-amber-400 to-yellow-600 rounded-full flex items-center justify-center text-3xl font-bold text-black mb-3 shadow-[0_0_20px_rgba(251,191,36,0.3)]">
+                            <span id="student-initials">AB</span>
+                        </div>
+                        <h3 id="student-name-display" class="font-bold text-lg leading-tight">Nama Siswa</h3>
+                        <p id="student-class-display" class="text-xs text-amber-400 mt-1 font-medium">Kelas 5A</p>
+                        
+                        <div class="mt-5 bg-black/40 border border-white/10 rounded-xl p-3">
+                            <p class="text-[10px] text-gray-400 uppercase tracking-wider">Total Poin</p>
+                            <h4 id="student-score" class="text-3xl font-bold text-green-400 font-mono">0</h4>
+                        </div>
+                        
+                        <!-- TOMBOL GANTI PASSWORD SISWA -->
+                        <button onclick="app.promptChangePassword()" class="mt-3 w-full bg-white/5 hover:bg-white/10 text-gray-300 text-xs py-2 rounded-lg transition border border-white/5 flex items-center justify-center gap-2">
+                            <i class="fas fa-key"></i> Ubah Kata Sandi
+                        </button>
+
+                        <!-- Feedback Guru (Public) -->
+                        <div id="latest-comment-box" class="mt-4 bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 text-left hidden">
+                            <p class="text-[9px] text-blue-300 uppercase font-bold mb-1"><i class="fas fa-comment-dots mr-1"></i> Pesan Guru:</p>
+                            <p id="student-latest-comment" class="text-xs italic text-white/90">"..."</p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Tabs -->
+                    <div class="space-y-2">
+                        <button onclick="app.switchTab('journal')" class="tab-btn active w-full text-left p-3 rounded-xl text-sm flex items-center gap-3 transition bg-amber-500/20 border border-amber-500/50 text-white">
+                            <i class="fas fa-book-open text-amber-400 w-5"></i> Isi Jurnal Harian
+                        </button>
+                        <button onclick="app.switchTab('materi')" class="tab-btn w-full text-left p-3 rounded-xl text-sm flex items-center gap-3 transition hover:bg-white/5 text-gray-300">
+                            <i class="fas fa-mosque text-blue-400 w-5"></i> Materi Ramadhan
+                        </button>
+                        <button onclick="app.switchTab('idulfitri')" class="tab-btn w-full text-left p-3 rounded-xl text-sm flex items-center gap-3 transition hover:bg-white/5 text-gray-300">
+                            <i class="fas fa-star-and-crescent text-green-400 w-5"></i> Lapor Idul Fitri
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Interaction Area -->
+                <div class="md:col-span-8 lg:col-span-9 space-y-6">
+                    <!-- TAB: JURNAL -->
+                    <div id="tab-journal" class="space-y-4 animate-fade-in">
+                        <div class="glass-card p-6 md:p-8 rounded-2xl relative overflow-hidden border-t-4 border-amber-500">
+                            <div class="absolute top-0 right-0 p-8 opacity-5 pointer-events-none"><i class="fas fa-kaaba text-8xl"></i></div>
+                            
+                            <div class="flex justify-between items-end mb-6 border-b border-white/10 pb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-white">Jurnal Ramadhan</h3>
+                                    <p class="text-sm text-amber-200 mt-1">Hari ke-<span id="ramadhan-day">1</span></p>
+                                </div>
+                                <div class="text-[10px] text-gray-400 italic text-right hidden md:block">
+                                    "Isilah dengan jujur, karena Allah Maha Melihat"
+                                </div>
+                            </div>
+
+                            <form id="journal-form" onsubmit="event.preventDefault(); app.submitJournal();" class="space-y-6">
+                                <!-- 1. PUASA (Wajib) -->
+                                <div class="bg-black/20 p-5 rounded-2xl border border-white/5">
+                                    <label class="block text-sm font-bold text-amber-400 mb-4 uppercase tracking-wider"><i class="fas fa-sun mr-2"></i>Ibadah Puasa (Wajib)</label>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                        <label class="cursor-pointer group">
+                                            <input type="radio" name="puasa" value="penuh" class="peer sr-only" checked>
+                                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 peer-checked:bg-green-600/20 peer-checked:border-green-500 peer-checked:text-green-200 transition text-center group-hover:bg-white/10">
+                                                <i class="fas fa-check-circle mb-2 text-xl block"></i>
+                                                <span class="font-bold text-sm">Puasa Penuh</span>
+                                                <span class="block text-[10px] opacity-60">Hingga Maghrib</span>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer group">
+                                            <input type="radio" name="puasa" value="setengah" class="peer sr-only">
+                                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 peer-checked:bg-yellow-600/20 peer-checked:border-yellow-500 peer-checked:text-yellow-200 transition text-center group-hover:bg-white/10">
+                                                <i class="fas fa-adjust mb-2 text-xl block"></i>
+                                                <span class="font-bold text-sm">Setengah Hari</span>
+                                                <span class="block text-[10px] opacity-60">Latihan (Dzuhur)</span>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer group">
+                                            <input type="radio" name="puasa" value="tidak" class="peer sr-only" onchange="toggleReasonBox(this)">
+                                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 peer-checked:bg-red-600/20 peer-checked:border-red-500 peer-checked:text-red-200 transition text-center group-hover:bg-white/10">
+                                                <i class="fas fa-times-circle mb-2 text-xl block"></i>
+                                                <span class="font-bold text-sm">Tidak Puasa</span>
+                                                <span class="block text-[10px] opacity-60">Berhalangan</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <div id="reason-box" class="hidden mt-4 animate-fade-in">
+                                        <label class="text-xs text-gray-400 mb-1 block">Alasan Tidak Puasa:</label>
+                                        <div class="relative">
+                                            <select id="reason-select" class="w-full glass-input rounded-xl px-4 py-3 text-sm appearance-none outline-none cursor-pointer">
+                                                <option value="">-- Pilih Alasan --</option>
+                                                <option value="sakit">Sakit (Uzur Syar'i - Poin Utuh)</option>
+                                                <option value="haid">Haid (Uzur Syar'i - Poin Utuh)</option>
+                                                <option value="musafir">Musafir (Poin Utuh)</option>
+                                                <option value="sengaja">Sengaja Batal (0 Poin)</option>
+                                            </select>
+                                            <i class="fas fa-chevron-down absolute right-4 top-4 text-gray-400 text-xs pointer-events-none"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 2. SHOLAT WAJIB -->
+                                <div class="bg-black/20 p-5 rounded-2xl border border-white/5">
+                                    <label class="block text-sm font-bold text-blue-400 mb-4 uppercase tracking-wider"><i class="fas fa-praying-hands mr-2"></i>Sholat Fardhu (Wajib)</label>
+                                    <div class="grid grid-cols-5 gap-2">
+                                        <!-- Loop Checkbox -->
+                                        <label class="cursor-pointer text-center group">
+                                            <input type="checkbox" name="sholat" value="subuh" class="peer sr-only">
+                                            <div class="p-2 rounded-lg border border-white/10 peer-checked:bg-blue-600/30 peer-checked:border-blue-400 transition group-hover:bg-white/5">
+                                                <div class="text-sm text-gray-400 mb-1"><i class="fas fa-cloud-sun"></i></div>
+                                                <div class="text-[10px] md:text-xs font-bold">Subuh</div>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer text-center group">
+                                            <input type="checkbox" name="sholat" value="dzuhur" class="peer sr-only">
+                                            <div class="p-2 rounded-lg border border-white/10 peer-checked:bg-blue-600/30 peer-checked:border-blue-400 transition group-hover:bg-white/5">
+                                                <div class="text-sm text-gray-400 mb-1"><i class="fas fa-sun"></i></div>
+                                                <div class="text-[10px] md:text-xs font-bold">Dzuhur</div>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer text-center group">
+                                            <input type="checkbox" name="sholat" value="ashar" class="peer sr-only">
+                                            <div class="p-2 rounded-lg border border-white/10 peer-checked:bg-blue-600/30 peer-checked:border-blue-400 transition group-hover:bg-white/5">
+                                                <div class="text-sm text-gray-400 mb-1"><i class="fas fa-cloud"></i></div>
+                                                <div class="text-[10px] md:text-xs font-bold">Ashar</div>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer text-center group">
+                                            <input type="checkbox" name="sholat" value="maghrib" class="peer sr-only">
+                                            <div class="p-2 rounded-lg border border-white/10 peer-checked:bg-blue-600/30 peer-checked:border-blue-400 transition group-hover:bg-white/5">
+                                                <div class="text-sm text-gray-400 mb-1"><i class="fas fa-cloud-moon"></i></div>
+                                                <div class="text-[10px] md:text-xs font-bold">Maghrib</div>
+                                            </div>
+                                        </label>
+                                        <label class="cursor-pointer text-center group">
+                                            <input type="checkbox" name="sholat" value="isya" class="peer sr-only">
+                                            <div class="p-2 rounded-lg border border-white/10 peer-checked:bg-blue-600/30 peer-checked:border-blue-400 transition group-hover:bg-white/5">
+                                                <div class="text-sm text-gray-400 mb-1"><i class="fas fa-moon"></i></div>
+                                                <div class="text-[10px] md:text-xs font-bold">Isya</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- 3. IBADAH SUNNAH (DETAIL) -->
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <!-- Tarawih -->
+                                    <div class="bg-black/20 p-5 rounded-2xl border border-white/5">
+                                        <label class="block text-sm font-bold text-purple-400 mb-3"><i class="fas fa-moon mr-2"></i>Sholat Tarawih</label>
+                                        <div class="space-y-3">
+                                            <div class="relative">
+                                                <select id="tarawih-type" class="w-full glass-input rounded-xl px-3 py-2 text-xs outline-none" onchange="toggleTarawihRakaat(this)">
+                                                    <option value="masjid">🕌 Berjamaah di Masjid</option>
+                                                    <option value="rumah">🏠 Munfarid/Jamaah di Rumah</option>
+                                                    <option value="tidak">❌ Tidak Tarawih</option>
+                                                </select>
+                                                <i class="fas fa-chevron-down absolute right-3 top-2.5 text-gray-400 text-xs pointer-events-none"></i>
+                                            </div>
+                                            <div class="flex items-center gap-2">
+                                                <input type="number" id="tarawih-rakaat" placeholder="Jml Rakaat" class="w-24 glass-input rounded-xl p-2 text-xs text-center outline-none" min="0" max="23">
+                                                <span class="text-xs text-gray-400">Rakaat (termasuk Witir)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Tadarus -->
+                                    <div class="bg-black/20 p-5 rounded-2xl border border-white/5">
+                                        <label class="block text-sm font-bold text-green-400 mb-3"><i class="fas fa-book-open mr-2"></i>Tadarus Al-Quran</label>
+                                        <div class="space-y-3">
+                                            <div class="flex gap-2">
+                                                <label class="flex items-center gap-2 cursor-pointer bg-white/5 p-2 rounded-lg flex-1 border border-white/5 hover:border-green-500/50 transition">
+                                                    <input type="radio" name="tadarus_type" value="quran" class="accent-green-500" checked onclick="toggleTadarusInput('quran')">
+                                                    <span class="text-xs">Al-Quran</span>
+                                                </label>
+                                                <label class="flex items-center gap-2 cursor-pointer bg-white/5 p-2 rounded-lg flex-1 border border-white/5 hover:border-green-500/50 transition">
+                                                    <input type="radio" name="tadarus_type" value="iqro" class="accent-green-500" onclick="toggleTadarusInput('iqro')">
+                                                    <span class="text-xs">Iqro/Jilid</span>
+                                                </label>
+                                            </div>
+                                            <input type="text" id="tadarus-detail" placeholder="Contoh: Surat Al-Baqarah Ayat 1-10" class="w-full glass-input rounded-xl p-2 text-xs outline-none">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 4. AKHLAK MULIA (Checklist) -->
+                                <div class="bg-black/20 p-5 rounded-2xl border border-white/5">
+                                    <label class="block text-sm font-bold text-pink-400 mb-3"><i class="fas fa-heart mr-2"></i>Akhlak & Kebaikan</label>
+                                    <div class="flex flex-wrap gap-3">
+                                        <label class="inline-flex items-center gap-2 bg-white/5 px-3 py-2 rounded-full cursor-pointer hover:bg-white/10 transition border border-white/5">
+                                            <input type="checkbox" name="akhlak" value="ortu" class="accent-pink-500 rounded">
+                                            <span class="text-xs">Membantu Orang Tua</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 bg-white/5 px-3 py-2 rounded-full cursor-pointer hover:bg-white/10 transition border border-white/5">
+                                            <input type="checkbox" name="akhlak" value="sedekah" class="accent-pink-500 rounded">
+                                            <span class="text-xs">Bersedekah / Infaq</span>
+                                        </label>
+                                        <label class="inline-flex items-center gap-2 bg-white/5 px-3 py-2 rounded-full cursor-pointer hover:bg-white/10 transition border border-white/5">
+                                            <input type="checkbox" name="akhlak" value="sabar" class="accent-pink-500 rounded">
+                                            <span class="text-xs">Menahan Marah / Sabar</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" id="btn-submit-journal" class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 py-4 rounded-xl font-bold shadow-[0_0_20px_rgba(16,185,129,0.4)] text-sm transition-all transform active:scale-[0.98]">
+                                    <i class="fas fa-paper-plane mr-2"></i> SIMPAN JURNAL HARI INI
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- TAB: MATERI -->
+                    <div id="tab-materi" class="hidden space-y-4 animate-fade-in">
+                        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                             <button onclick="app.showMateri(0)" class="bg-white/5 px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-amber-500/20 border border-white/10 transition">🌟 Keutamaan</button>
+                             <button onclick="app.showMateri(1)" class="bg-white/5 px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-amber-500/20 border border-white/10 transition">🤲 Fiqih Puasa</button>
+                             <button onclick="app.showMateri(2)" class="bg-white/5 px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-amber-500/20 border border-white/10 transition">🌙 Sunnah</button>
+                             <button onclick="app.showMateri(3)" class="bg-white/5 px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-amber-500/20 border border-white/10 transition">💰 Zakat</button>
+                             <button onclick="app.showMateri(4)" class="bg-white/5 px-4 py-2 rounded-full text-xs whitespace-nowrap hover:bg-amber-500/20 border border-white/10 transition">🎉 Idul Fitri</button>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl min-h-[300px] flex items-center justify-center relative overflow-hidden" id="materi-content">
+                            <!-- Dynamic Content -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: IDUL FITRI -->
+                    <div id="tab-idulfitri" class="hidden space-y-4 animate-fade-in">
+                         <div class="glass-card p-8 rounded-2xl text-center border border-white/10">
+                             <div class="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-mosque text-4xl text-green-400"></i>
+                             </div>
+                             <h3 class="text-xl font-bold mt-2 text-white">Laporan Kegiatan Idul Fitri</h3>
+                             <p class="text-xs text-gray-400 mb-6 max-w-md mx-auto">Ceritakan pengalamanmu di hari kemenangan (Sholat Ied, Silaturahmi, Makanan Khas, dll)</p>
+                             <textarea id="ied-story" class="w-full glass-input rounded-xl p-4 text-sm min-h-[150px] mb-4 outline-none" placeholder="Contoh: Alhamdulillah, saya sholat Ied di lapangan sekolah bersama ayah dan ibu..."></textarea>
+                             <button onclick="app.saveIdulFitri()" class="bg-green-600 hover:bg-green-500 text-white px-8 py-3 rounded-xl font-bold text-sm shadow-lg transition">
+                                 <i class="fas fa-paper-plane mr-2"></i> Kirim Laporan
+                             </button>
+                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= KONTEN ORANG TUA ================= -->
+            <div id="parent-content" class="hidden space-y-6">
+                 <div class="glass-card p-6 md:p-8 rounded-2xl border-l-4 border-amber-500">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="font-bold text-xl text-white">Verifikasi Jurnal Anak</h3>
+                            <p class="text-xs text-gray-400 mt-1">Mohon periksa kejujuran ananda sebelum menyetujui.</p>
+                        </div>
+                        <div class="text-right">
+                             <span class="text-[10px] bg-white/10 px-2 py-1 rounded text-amber-200" id="parent-child-name">Ananda: ...</span>
+                             <button onclick="app.promptChangePassword()" class="block mt-2 text-[10px] text-blue-300 hover:text-blue-200 underline ml-auto">Ganti Password</button>
+                        </div>
+                    </div>
+                    
+                    <!-- TAB SWITCH PARENT -->
+                    <div class="flex gap-2 mb-4 border-b border-white/10 pb-2">
+                        <button onclick="app.switchParentTab('daily')" id="ptab-daily" class="text-xs font-bold text-amber-400 border-b-2 border-amber-400 px-2 pb-1">Jurnal Harian</button>
+                        <button onclick="app.switchParentTab('ied')" id="ptab-ied" class="text-xs font-bold text-gray-400 px-2 pb-1 hover:text-white">Laporan Idul Fitri</button>
+                    </div>
+
+                    <div id="parent-journal-container">
+                        <!-- Injected via JS -->
+                         <div class="bg-black/20 rounded-xl p-8 text-center text-gray-400 text-sm animate-pulse">
+                            <i class="fas fa-spinner fa-spin mr-2"></i> Memuat data...
+                        </div>
+                    </div>
+                    
+                    <div id="parent-ied-container" class="hidden">
+                         <!-- Injected via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- === MODALS === -->
+
+    <!-- Modal: Ganti Password -->
+    <div id="password-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fade-in">
+        <div class="glass-card w-full max-w-sm p-8 rounded-3xl text-center border border-red-500/30 shadow-[0_0_50px_rgba(220,38,38,0.2)]">
+            <div class="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-shield-alt text-3xl text-red-400"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-2 text-white">Keamanan Akun</h3>
+            <p class="text-xs text-gray-300 mb-6 leading-relaxed">Demi keamanan data, Anda <strong>wajib</strong> mengganti kata sandi default pada login pertama.</p>
+            <input type="password" id="new-password" placeholder="Masukkan Kata Sandi Baru" class="w-full glass-input rounded-xl p-3 text-sm text-center mb-4 focus:border-red-500">
+            <button onclick="app.changePassword()" class="w-full bg-red-600 hover:bg-red-500 text-white py-3 rounded-xl font-bold text-sm shadow-lg transition">
+                Simpan & Lanjutkan
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Settings (Guru) -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card w-full max-w-md p-6 rounded-2xl">
+            <h3 class="text-lg font-bold mb-4 border-b border-white/10 pb-2">Pengaturan & Kostumisasi</h3>
+            
+            <!-- TABS SETTINGS -->
+            <div class="flex mb-4 border-b border-white/10">
+                <button onclick="app.switchSettingsTab('general')" id="tab-general" class="flex-1 py-2 text-xs font-bold text-amber-400 border-b-2 border-amber-400">Umum</button>
+                <button onclick="app.switchSettingsTab('branding')" id="tab-branding" class="flex-1 py-2 text-xs font-bold text-gray-400">Logo & Footer</button>
+            </div>
+
+            <!-- CONTENT: GENERAL -->
+            <div id="settings-general" class="space-y-4">
+                <div>
+                    <label class="text-xs text-gray-400 mb-1 block">Nama Sekolah</label>
+                    <input type="text" id="set-school-name" class="w-full glass-input rounded-lg p-2 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 mb-1 block">Nama Guru (Admin)</label>
+                    <input type="text" id="set-teacher-name" placeholder="Contoh: Pak Budi" class="w-full glass-input rounded-lg p-2 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 mb-1 block">Tagline</label>
+                    <input type="text" id="set-school-tagline" class="w-full glass-input rounded-lg p-2 text-sm">
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 mb-1 block">Tanggal 1 Ramadhan</label>
+                    <input type="date" id="set-start-date" class="w-full glass-input rounded-lg p-2 text-sm">
+                </div>
+            </div>
+
+            <!-- CONTENT: BRANDING (LOGO & FOOTER) -->
+            <div id="settings-branding" class="hidden space-y-4">
+                 <!-- Logo Source Switch -->
+                 <div>
+                    <label class="text-xs text-gray-400 mb-2 block">Sumber Logo</label>
+                    <div class="flex gap-2 mb-2">
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="logo_source" value="url" class="peer sr-only" checked onclick="app.toggleLogoInput('url')">
+                            <div class="p-2 rounded-lg border border-white/10 text-center text-xs peer-checked:bg-amber-500/20 peer-checked:border-amber-500">Link URL</div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="logo_source" value="upload" class="peer sr-only" onclick="app.toggleLogoInput('upload')">
+                            <div class="p-2 rounded-lg border border-white/10 text-center text-xs peer-checked:bg-amber-500/20 peer-checked:border-amber-500">Upload File</div>
+                        </label>
+                         <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="logo_source" value="default" class="peer sr-only" onclick="app.toggleLogoInput('default')">
+                            <div class="p-2 rounded-lg border border-white/10 text-center text-xs peer-checked:bg-amber-500/20 peer-checked:border-amber-500">Reset Default</div>
+                        </label>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div id="logo-input-url">
+                        <input type="text" id="set-logo-url" placeholder="Paste Link Google Drive / Image URL" class="w-full glass-input rounded-lg p-2 text-sm" onchange="app.previewLogo(this.value)">
+                    </div>
+                    <div id="logo-input-upload" class="hidden">
+                        <input type="file" id="set-logo-file" accept="image/*" class="w-full text-xs text-gray-400 file:mr-2 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-white hover:file:bg-white/20" onchange="app.handleLogoUpload(this)">
+                    </div>
+                    
+                    <!-- Preview -->
+                    <div class="mt-2 text-center">
+                        <p class="text-[10px] text-gray-500 mb-1">Preview Logo:</p>
+                        <img id="settings-logo-preview" src="" class="w-16 h-16 mx-auto rounded-full border border-white/20 object-cover">
+                    </div>
+                </div>
+
+                <!-- Footer Customization -->
+                <div class="border-t border-white/10 pt-3">
+                    <label class="text-xs text-gray-400 mb-1 block">Teks Footer (Copyright)</label>
+                    <input type="text" id="set-footer-text" placeholder="© 2026 Nama Sekolah..." class="w-full glass-input rounded-lg p-2 text-sm">
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-2 mt-6">
+                <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg text-sm hover:bg-white/10 transition">Batal</button>
+                <button onclick="app.saveSettings()" class="bg-amber-500 hover:bg-amber-400 text-black px-4 py-2 rounded-lg text-sm font-bold transition">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Detail Jurnal (Guru) -->
+    <div id="comment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-card w-full max-w-lg p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
+            <h3 class="text-lg font-bold mb-1">Detail Jurnal Siswa</h3>
+            <p id="comment-student-name" class="text-xs text-amber-400 mb-4">...</p>
+            <div id="journal-detail-view" class="bg-black/30 rounded-xl p-4 mb-4 text-xs space-y-2 font-mono text-gray-300"></div>
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-green-400 mb-1 block"><i class="fas fa-comment mr-1"></i>Komentar Publik (Dibaca Siswa)</label>
+                    <textarea id="teacher-comment-input" rows="2" class="w-full glass-input rounded-lg p-3 text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-red-400 mb-1 block"><i class="fas fa-user-shield mr-1"></i>Catatan Admin (Privat)</label>
+                    <textarea id="admin-note-input" rows="2" class="w-full glass-input rounded-lg p-3 text-sm bg-red-900/10 border-red-500/30"></textarea>
+                </div>
+            </div>
+            <div class="flex justify-between mt-6 items-center">
+                 <button onclick="app.printReportCard()" class="text-blue-300 text-xs hover:underline"><i class="fas fa-print"></i> Cetak Raport Ini</button>
+                <div class="flex gap-2">
+                    <button onclick="document.getElementById('comment-modal').classList.add('hidden')" class="px-4 py-2 rounded-lg text-sm hover:bg-white/10 transition">Tutup</button>
+                    <button onclick="app.saveTeacherComment()" class="bg-green-600 hover:bg-green-500 text-white px-4 py-2 rounded-lg text-sm font-bold transition">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- REPORT CARD PRINT TEMPLATE (Hidden) -->
+    <div id="report-card-modal" class="hidden bg-white text-black p-8 max-w-3xl mx-auto mt-10">
+        <div class="border-b-2 border-black pb-4 mb-6 flex items-center gap-4">
+            <img id="print-logo" src="" class="w-20 h-20">
+            <div>
+                <h1 id="print-school-name" class="text-2xl font-bold">NAMA SEKOLAH</h1>
+                <p class="text-sm">Laporan Kegiatan Ramadhan 1447H</p>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
+            <div>Nama: <span id="print-name" class="font-bold"></span></div>
+            <div>Kelas: <span id="print-class" class="font-bold"></span></div>
+        </div>
+        <div class="bg-gray-100 p-4 rounded mb-6">
+            <h2 class="font-bold text-lg mb-2">Ringkasan Aktivitas</h2>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="text-center p-3 bg-white border">Total Poin: <br><b id="print-score" class="text-xl">0</b></div>
+                <div class="text-center p-3 bg-white border">Kehadiran Jurnal: <br><b id="print-attendance">0 Hari</b></div>
+            </div>
+        </div>
+        <div class="mb-6">
+            <h3 class="font-bold border-b mb-2">Catatan Guru:</h3>
+            <p id="print-comment" class="italic text-gray-700 p-2 border rounded min-h-[60px]"></p>
+        </div>
+        <div class="text-center mt-10 text-xs text-gray-500">Dicetak secara digital melalui e-Jurnal Ramadhan Premium.</div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        function toggleReasonBox(el) { document.getElementById('reason-box').classList.toggle('hidden', !el.checked); }
+        function toggleTadarusInput(type) { document.getElementById('tadarus-detail').placeholder = type === 'quran' ? "Contoh: Surat Al-Baqarah Ayat 1-10" : "Contoh: Jilid 4 Halaman 15"; }
+        
+        function toggleTarawihRakaat(el) {
+            const input = document.getElementById('tarawih-rakaat');
+            if (el.value === 'tidak') {
+                input.value = 0;
+                input.disabled = true;
+                input.classList.add('opacity-50');
+            } else {
+                input.disabled = false;
+                input.classList.remove('opacity-50');
+                if (input.value == 0) input.value = '';
+            }
+        }
+
+        class RamadhanApp {
+            constructor() {
+                this.currentUser = null;
+                this.role = null;
+                this.tempStudentId = null; 
+                this.tempLogoData = null; // Store base64 temp
+                this.defaultLogo = 'https://lh3.googleusercontent.com/d/1ygroUVj2buM4HOeM3ABbZCzMQimdQeub'; // CUSTOM USER LOGO AS DEFAULT
+                
+                this.data = JSON.parse(localStorage.getItem('ejurnal_data_final_v3')) || this.getInitialData();
+                this.settings = JSON.parse(localStorage.getItem('ejurnal_settings')) || {
+                    name: 'Dian Didaktika Islamic School',
+                    teacherName: 'Admin Guru',
+                    tagline: '"Mencetak Generasi Qur\'ani Berwawasan Global"',
+                    logo: 'https://lh3.googleusercontent.com/d/1ygroUVj2buM4HOeM3ABbZCzMQimdQeub',
+                    footerText: '© 2026 e-Jurnal Ramadhan Premium | Dian Didaktika Islamic School',
+                    startDate: new Date().toISOString().split('T')[0]
+                };
+                
+                window.addEventListener('storage', (e) => {
+                    if (e.key && e.key.startsWith('ejurnal_')) {
+                        this.data = JSON.parse(localStorage.getItem('ejurnal_data_final_v3'));
+                        if(this.role === 'teacher') this.renderTeacher(); 
+                    }
+                });
+
+                this.initUI();
+            }
+
+            getInitialData() {
+                return {
+                    students: [
+                        { id: 'S-1001', name: 'Adik Kelas Satu', class: '1A', grade: 1, parentCode: 'ORTU01', password: '123', isNew: true, score: 0, teacherComment: '', adminNote: '', todayJournal: null, parentIsNew: true, idulFitriStory: '' },
+                        { id: 'S-1002', name: 'Kakak Kelas Lima', class: '5A', grade: 5, parentCode: 'ORTU02', password: '123', isNew: true, score: 850, teacherComment: 'Tingkatkan lagi ya!', adminNote: 'Pantau subuh', todayJournal: null, parentIsNew: true, idulFitriStory: '' }
+                    ]
+                };
+            }
+
+            initUI() {
+                document.getElementById('school-name-display').innerText = this.settings.name;
+                document.getElementById('school-tagline-display').innerText = this.settings.tagline;
+                document.getElementById('school-logo-display').src = this.settings.logo || this.defaultLogo;
+                document.getElementById('nav-logo').src = this.settings.logo || this.defaultLogo;
+                
+                // Footer Custom
+                const footerElem = document.getElementById('footer-text-display');
+                if(footerElem) footerElem.innerText = this.settings.footerText || "© 2026 e-Jurnal Ramadhan Premium | Dian Didaktika Islamic School";
+                
+                // Print Logo sync
+                const printLogo = document.getElementById('print-logo');
+                if(printLogo) printLogo.src = this.settings.logo || this.defaultLogo;
+
+                const start = new Date(this.settings.startDate);
+                const diff = Math.floor((new Date() - start) / (1000 * 60 * 60 * 24)) + 1;
+                document.getElementById('hijri-date-dynamic').innerText = diff > 0 ? `${diff} Ramadhan 1447H` : "Menjelang Ramadhan";
+                if(diff > 0) document.getElementById('ramadhan-day').innerText = diff;
+
+                this.showView('login');
+                this.updateLoginPlaceholder(); 
+                
+                // Init settings input values
+                document.getElementById('set-school-name').value = this.settings.name;
+                document.getElementById('set-teacher-name').value = this.settings.teacherName || "Admin Guru";
+                document.getElementById('set-school-tagline').value = this.settings.tagline;
+                document.getElementById('set-footer-text').value = this.settings.footerText || "";
+                document.getElementById('set-start-date').value = this.settings.startDate;
+                document.getElementById('set-logo-url').value = this.settings.logo.startsWith('data:') ? '' : this.settings.logo;
+                document.getElementById('settings-logo-preview').src = this.settings.logo;
+            }
+
+            loadData() {
+                const stored = localStorage.getItem('ejurnal_data_final_v3');
+                if (stored) this.data = JSON.parse(stored);
+            }
+
+            // --- ROLE BUTTON LOGIC ---
+            setRole(roleName) {
+                document.getElementById('login-role').value = roleName;
+                
+                // Visual Update
+                document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById(`role-${roleName}`).classList.add('active');
+
+                this.updateLoginPlaceholder();
+            }
+
+            updateLoginPlaceholder() {
+                const role = document.getElementById('login-role').value;
+                const label = document.getElementById('lbl-username');
+                const input = document.getElementById('login-username');
+                
+                if(role === 'student') {
+                    label.innerText = "ID Siswa / Nama Lengkap";
+                    input.placeholder = "Contoh: S-1234 atau Budi";
+                } else if(role === 'parent') {
+                    label.innerText = "Kode Orang Tua";
+                    input.placeholder = "Contoh: ORTU1234";
+                } else {
+                    label.innerText = "Username Admin";
+                    input.placeholder = "Masukkan Username";
+                }
+            }
+
+            togglePasswordVisibility(id) {
+                const input = document.getElementById(id);
+                const icon = input.nextElementSibling;
+                if(input.type === "password") {
+                    input.type = "text";
+                    icon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    input.type = "password";
+                    icon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            }
+
+            login() {
+                this.loadData(); 
+                const role = document.getElementById('login-role').value;
+                const userInput = document.getElementById('login-username').value.trim();
+                const pass = document.getElementById('login-password').value;
+
+                if (role === 'teacher' && userInput === 'admin' && pass === 'admin') {
+                    this.setSession(role, { name: this.settings.teacherName || 'Admin Guru' });
+                } else if (role === 'student') {
+                    let s = this.data.students.find(x => x.id.toLowerCase() === userInput.toLowerCase());
+                    if (!s) s = this.data.students.find(x => x.name.toLowerCase() === userInput.toLowerCase());
+
+                    if (!s) return alert('ID Siswa atau Nama tidak ditemukan.');
+                    if (s.password !== pass) return alert('Password Salah.');
+
+                    this.setSession(role, s); 
+                    if(s.isNew) this.promptChangePassword(); 
+                } else if (role === 'parent') {
+                    const s = this.data.students.find(x => x.parentCode && x.parentCode.toLowerCase() === userInput.toLowerCase());
+                    if(!s) return alert('Kode Orang Tua tidak valid.');
+
+                    const validPass = (s.parentIsNew ? pass === '123' : pass === s.parentPassword);
+                    if (validPass) { 
+                        this.setSession(role, { name: 'Wali '+s.name, childId: s.id });
+                        if(s.parentIsNew) this.promptChangePassword();
+                    } else alert('Password Salah (Default: 123).');
+                } else alert('Login Gagal. Periksa input Anda.');
+            }
+
+            setSession(role, userData) {
+                this.currentUser = userData;
+                this.role = role;
+                document.getElementById('user-greeting').innerText = `Ahlan, ${userData.name}`;
+                this.showView('dashboard');
+                this.renderDashboard();
+            }
+
+            logout() { location.reload(); }
+            promptChangePassword() { document.getElementById('password-modal').classList.remove('hidden'); }
+            
+            changePassword() {
+                const newPass = document.getElementById('new-password').value;
+                if(newPass.length < 4) return alert('Password minimal 4 karakter');
+                
+                let sIdx = -1;
+                if(this.role === 'student') {
+                    sIdx = this.data.students.findIndex(s => s.id === this.currentUser.id);
+                    if(sIdx !== -1) {
+                        this.data.students[sIdx].password = newPass;
+                        this.data.students[sIdx].isNew = false;
+                    }
+                } else { // Parent
+                    sIdx = this.data.students.findIndex(s => s.id === this.currentUser.childId);
+                    if(sIdx !== -1) {
+                        this.data.students[sIdx].parentPassword = newPass;
+                        this.data.students[sIdx].parentIsNew = false;
+                    }
+                }
+                
+                this.saveData();
+                alert('Password berhasil diubah!');
+                document.getElementById('password-modal').classList.add('hidden');
+            }
+
+            showView(viewName) {
+                document.querySelectorAll('section').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`${viewName}-view`).classList.remove('hidden');
+                if(viewName === 'dashboard') setTimeout(() => document.getElementById('dashboard-view').classList.remove('opacity-0'), 100);
+            }
+
+            renderDashboard() {
+                this.loadData();
+                ['teacher', 'student', 'parent'].forEach(r => document.getElementById(`${r}-content`).classList.add('hidden'));
+                document.getElementById(`${this.role}-content`).classList.remove('hidden');
+                if (this.role === 'teacher') this.renderTeacher();
+                if (this.role === 'student') this.renderStudent();
+                if (this.role === 'parent') this.renderParent();
+            }
+
+            // --- TEACHER ---
+            renderTeacher() {
+                const totalElem = document.getElementById('total-students-display');
+                if(totalElem) totalElem.innerText = `${this.data.students.length} Siswa`;
+
+                const tbody = document.getElementById('teacher-journal-list');
+                tbody.innerHTML = '';
+                this.data.students.forEach(s => {
+                    let badge = '<span class="text-red-400 text-xs"><i class="fas fa-times-circle"></i> Belum</span>';
+                    if (s.todayJournal) badge = s.todayJournal.approved ? '<span class="text-green-400 text-xs"><i class="fas fa-check-circle"></i> Disetujui</span>' : '<span class="text-yellow-400 text-xs"><i class="fas fa-clock"></i> Pending</span>';
+                    
+                    tbody.innerHTML += `
+                        <tr class="hover:bg-white/5 border-b border-white/5">
+                            <td class="p-3 font-semibold">${s.name}</td>
+                            <td class="p-3 text-xs text-gray-400">${s.class}</td>
+                            <td class="p-3 text-xs font-mono text-gray-400 select-all cursor-text">
+                                ID: <span class="text-white font-bold">${s.id}</span><br>
+                                Ortu: <span class="text-amber-400 font-bold">${s.parentCode}</span><br>
+                                Pass: <span class="text-gray-500">${s.password}</span>
+                            </td>
+                            <td class="p-3">${badge}</td>
+                            <td class="p-3 text-center text-amber-400 font-mono font-bold">${s.score}</td>
+                            <td class="p-3 text-right">
+                                <button onclick="app.openDetailModal('${s.id}')" class="bg-blue-500/20 text-blue-300 p-2 rounded text-xs hover:bg-blue-500/40"><i class="fas fa-edit"></i></button>
+                            </td>
+                        </tr>`;
+                });
+            }
+
+            openDetailModal(id) {
+                this.tempStudentId = id;
+                const s = this.data.students.find(x => x.id === id);
+                document.getElementById('comment-student-name').innerText = `${s.name} (${s.class})`;
+                document.getElementById('teacher-comment-input').value = s.teacherComment || '';
+                document.getElementById('admin-note-input').value = s.adminNote || '';
+                document.getElementById('comment-modal').classList.remove('hidden');
+
+                const dv = document.getElementById('journal-detail-view');
+                if(!s.todayJournal && !s.idulFitriStory) dv.innerHTML = "<p class='text-center opacity-50'>Belum ada aktivitas.</p>";
+                else {
+                    let html = '';
+                    if(s.todayJournal) {
+                        const j = s.todayJournal;
+                        html += `
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <div>Puasa: <b class="text-white capitalize">${j.puasa}</b></div>
+                            <div>Sholat: <b class="text-white">${j.sholatCount} Waktu</b></div>
+                            <div>Tarawih: <b class="text-white capitalize">${j.details?.tarawihType}</b></div>
+                            <div>Tadarus: <b class="text-white">${j.details?.tadarusDetail}</b></div>
+                            <div class="col-span-2 text-gray-400 italic mt-1">"${j.details?.akhlak?.join(', ')}"</div>
+                        </div>`;
+                    }
+                    if(s.idulFitriStory) {
+                        html += `<div class="border-t border-white/10 pt-2"><p class="text-[10px] text-green-400 font-bold mb-1">Laporan Idul Fitri:</p><p class="italic text-white">"${s.idulFitriStory}"</p></div>`;
+                    }
+                    dv.innerHTML = html;
+                }
+            }
+
+            saveTeacherComment() {
+                const s = this.data.students.find(x => x.id === this.tempStudentId);
+                s.teacherComment = document.getElementById('teacher-comment-input').value;
+                s.adminNote = document.getElementById('admin-note-input').value;
+                this.saveData();
+                document.getElementById('comment-modal').classList.add('hidden');
+                this.renderTeacher();
+            }
+
+            printReportCard() {
+                const s = this.data.students.find(x => x.id === this.tempStudentId);
+                document.getElementById('print-school-name').innerText = this.settings.name;
+                document.getElementById('print-logo').src = this.settings.logo;
+                document.getElementById('print-name').innerText = s.name;
+                document.getElementById('print-class').innerText = s.class;
+                document.getElementById('print-score').innerText = s.score;
+                document.getElementById('print-comment').innerText = s.teacherComment || "(Belum ada catatan)";
+                document.getElementById('print-attendance').innerText = s.todayJournal ? "Hadir" : "-";
+                
+                window.print();
+            }
+
+            backupData() {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.data));
+                const link = document.createElement("a");
+                link.href = dataStr;
+                link.download = `backup_ejurnal_${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+            }
+
+            restoreData(input) {
+                const file = input.files[0];
+                if(!file) return;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        this.data = JSON.parse(e.target.result);
+                        this.saveData();
+                        alert("Data berhasil dipulihkan!");
+                        location.reload();
+                    } catch(err) { alert("File rusak atau tidak valid."); }
+                };
+                reader.readAsText(file);
+            }
+
+             addStudentsBulk() {
+                try {
+                    const clsInput = document.getElementById('bulk-class');
+                    const studentsInput = document.getElementById('bulk-students');
+                    const resetCheckbox = document.getElementById('reset-mode');
+                    const btn = document.getElementById('btn-generate');
+
+                    const cls = clsInput.value || 'General';
+                    const grade = parseInt(cls.match(/\d+/)) || 1;
+                    const text = studentsInput.value;
+                    const resetMode = resetCheckbox ? resetCheckbox.checked : false;
+
+                    if (!text || text.trim() === "") {
+                        return alert("Mohon isi nama siswa terlebih dahulu!");
+                    }
+                    
+                    btn.innerText = "Memproses...";
+                    btn.disabled = true;
+                    
+                    if (resetMode) {
+                        if (!confirm("PERINGATAN: Hapus SEMUA data lama?")) {
+                            btn.innerText = "Generate Akun";
+                            btn.disabled = false;
+                            return;
+                        }
+                        this.data.students = []; 
+                    }
+                    
+                    const names = text.split('\n').map(n => n.trim()).filter(n => n !== '');
+                    let addedCount = 0;
+
+                    names.forEach((name) => {
+                        const simpleId = `S-${Math.floor(1000 + Math.random() * 9000)}`; 
+                        const simpleParentCode = `ORTU${Math.floor(100 + Math.random() * 900)}`;
+                        
+                        this.data.students.push({
+                            id: simpleId, 
+                            name: name, 
+                            class: cls, 
+                            grade: grade,
+                            parentCode: simpleParentCode, 
+                            password: '123', 
+                            isNew: true, 
+                            score: 0, 
+                            teacherComment: '', adminNote: '', todayJournal: null, parentIsNew: true, idulFitriStory: ''
+                        });
+                        addedCount++;
+                    });
+                    
+                    studentsInput.value = ''; 
+                    if(resetCheckbox) resetCheckbox.checked = false;
+                    
+                    this.saveData();
+                    this.renderTeacher();
+                    
+                    btn.innerText = "Generate Akun";
+                    btn.disabled = false;
+                    
+                    alert(`${addedCount} Siswa berhasil ditambahkan!`);
+                } catch (e) {
+                    console.error(e);
+                    alert("Error: " + e.message);
+                }
+            }
+
+            generateReports() {
+                let csv = "ID,Nama,Kelas,Kode Ortu,Skor,Komentar Guru,Catatan Admin,Laporan Idul Fitri\n";
+                this.data.students.forEach(s => {
+                    const story = s.idulFitriStory ? `"${s.idulFitriStory.replace(/"/g, '""')}"` : "";
+                    const adminNote = s.adminNote ? `"${s.adminNote.replace(/"/g, '""')}"` : "";
+                    csv += `${s.id},"${s.name}",${s.class},${s.parentCode},${s.score},"${s.teacherComment}",${adminNote},${story}\n`
+                });
+                const link = document.createElement("a");
+                link.href = "data:text/csv;charset=utf-8," + encodeURI(csv);
+                link.download = "Laporan_Ramadhan_Lengkap.csv";
+                link.click();
+            }
+
+            // --- SETTINGS LOGIC ---
+            switchSettingsTab(tabName) {
+                document.querySelectorAll('[id^="settings-"]').forEach(el => el.classList.add('hidden'));
+                document.getElementById(`settings-${tabName}`).classList.remove('hidden');
+                
+                // Update button styles
+                const tabs = ['general', 'branding'];
+                tabs.forEach(t => {
+                    const btn = document.getElementById(`tab-${t}`);
+                    if(t === tabName) {
+                        btn.className = "flex-1 py-2 text-xs font-bold text-amber-400 border-b-2 border-amber-400";
+                    } else {
+                        btn.className = "flex-1 py-2 text-xs font-bold text-gray-400 hover:text-white";
+                    }
+                });
+            }
+
+            toggleLogoInput(type) {
+                document.getElementById('logo-input-url').classList.add('hidden');
+                document.getElementById('logo-input-upload').classList.add('hidden');
+                
+                if(type === 'url') {
+                    document.getElementById('logo-input-url').classList.remove('hidden');
+                } else if(type === 'upload') {
+                    document.getElementById('logo-input-upload').classList.remove('hidden');
+                } else if(type === 'default') {
+                    this.previewLogo(this.defaultLogo);
+                    this.tempLogoData = this.defaultLogo;
+                }
+            }
+
+            previewLogo(url) {
+                // Convert GD link if needed
+                if (url.includes('drive.google.com') && url.includes('/d/')) {
+                    const id = url.match(/\/d\/(.+?)\//)[1];
+                    url = `https://lh3.googleusercontent.com/d/${id}`;
+                }
+                document.getElementById('settings-logo-preview').src = url;
+                this.tempLogoData = url;
+            }
+
+            handleLogoUpload(input) {
+                const file = input.files[0];
+                if (file) {
+                    // Check size limit (max 500KB recommended for localStorage)
+                    if(file.size > 500000) {
+                        alert("File terlalu besar! Harap gunakan gambar di bawah 500KB agar aplikasi tetap cepat.");
+                        input.value = "";
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.previewLogo(e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+
+            saveSettings() {
+                this.settings.name = document.getElementById('set-school-name').value;
+                this.settings.teacherName = document.getElementById('set-teacher-name').value;
+                this.settings.tagline = document.getElementById('set-school-tagline').value;
+                this.settings.footerText = document.getElementById('set-footer-text').value;
+                this.settings.startDate = document.getElementById('set-start-date').value;
+                
+                // Handle Logo Save
+                if(this.tempLogoData) {
+                    this.settings.logo = this.tempLogoData;
+                } else {
+                    // Fallback to current input value if URL mode
+                    const urlInput = document.getElementById('set-logo-url').value;
+                    if(urlInput && !document.getElementById('logo-input-url').classList.contains('hidden')) {
+                         if (urlInput.includes('drive.google.com') && urlInput.includes('/d/')) {
+                            const id = urlInput.match(/\/d\/(.+?)\//)[1];
+                            this.settings.logo = `https://lh3.googleusercontent.com/d/${id}`;
+                        } else {
+                            this.settings.logo = urlInput;
+                        }
+                    }
+                }
+
+                localStorage.setItem('ejurnal_settings', JSON.stringify(this.settings));
+                alert("Pengaturan Disimpan!");
+                location.reload();
+            }
+
+            // --- STUDENT ---
+            renderStudent() {
+                const s = this.data.students.find(x => x.id === this.currentUser.id);
+                this.currentUser = s; 
+                document.getElementById('student-name-display').innerText = s.name;
+                document.getElementById('student-class-display').innerText = s.class;
+                document.getElementById('student-score').innerText = s.score;
+                document.getElementById('student-initials').innerText = s.name.substring(0,2).toUpperCase();
+
+                if(s.teacherComment) {
+                    document.getElementById('latest-comment-box').classList.remove('hidden');
+                    document.getElementById('student-latest-comment').innerText = `"${s.teacherComment}"`;
+                }
+                
+                if(s.idulFitriStory) document.getElementById('ied-story').value = s.idulFitriStory;
+
+                const btn = document.getElementById('btn-submit-journal');
+                if(s.todayJournal) {
+                    btn.disabled = true;
+                    btn.className = "w-full bg-gray-600/50 text-gray-400 py-4 rounded-xl font-bold text-sm cursor-not-allowed border border-white/5";
+                    btn.innerHTML = `<i class="fas fa-check-circle mr-2"></i> Sudah Mengisi Hari Ini`;
+                } else {
+                    btn.disabled = false;
+                    btn.className = "w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 py-4 rounded-xl font-bold shadow-[0_0_20px_rgba(16,185,129,0.4)] text-sm transition-all transform active:scale-[0.98]";
+                    btn.innerHTML = `<i class="fas fa-paper-plane mr-2"></i> SIMPAN JURNAL`;
+                }
+                this.showMateri(0);
+            }
+
+            submitJournal() {
+                if(this.currentUser.todayJournal) return;
+                
+                const fd = new FormData(document.getElementById('journal-form'));
+                const puasa = fd.get('puasa');
+                const reason = document.getElementById('reason-select').value;
+                const sholatCount = fd.getAll('sholat').length;
+                const tarawihType = document.getElementById('tarawih-type').value;
+                const tadarusDetail = document.getElementById('tadarus-detail').value;
+
+                if(puasa === 'tidak' && !reason) return alert("Pilih alasan tidak puasa.");
+                if(tarawihType !== 'tidak' && document.getElementById('tarawih-rakaat').value < 1) return alert("Isi rakaat Tarawih.");
+                
+                let score = 0;
+                if(puasa === 'penuh') score += 100;
+                else if(puasa === 'setengah') score += (this.currentUser.grade <= 2 ? 100 : 50);
+                else if(['sakit','haid'].includes(reason)) score += 100; // Uzur Syar'i Full Points
+
+                score += (sholatCount * 20);
+                if(tarawihType !== 'tidak') score += 20;
+                if(tadarusDetail.length > 3) score += 20;
+                score += (fd.getAll('akhlak').length * 5);
+
+                const sIdx = this.data.students.findIndex(x => x.id === this.currentUser.id);
+                this.data.students[sIdx].score += score;
+                this.data.students[sIdx].todayJournal = {
+                    date: new Date().toISOString().split('T')[0], puasa, reason, sholatCount, scoreAdded: score, approved: false,
+                    details: { tarawihType, tarawihRakaat: document.getElementById('tarawih-rakaat').value, tadarusDetail, akhlak: fd.getAll('akhlak') }
+                };
+                
+                this.saveData();
+                this.renderStudent();
+                alert(`Alhamdulillah! Poin hari ini: +${score}.`);
+            }
+            
+            saveIdulFitri() {
+                const story = document.getElementById('ied-story').value;
+                if(story.length < 10) return alert("Ceritakan sedikit lebih panjang ya...");
+                const sIdx = this.data.students.findIndex(x => x.id === this.currentUser.id);
+                this.data.students[sIdx].idulFitriStory = story;
+                this.saveData();
+                alert("Laporan Idul Fitri Berhasil Disimpan!");
+            }
+
+            // --- PARENT ---
+            renderParent() {
+                const s = this.data.students.find(x => x.id === this.currentUser.childId);
+                document.getElementById('parent-child-name').innerText = `Ananda: ${s.name}`;
+                
+                this.renderParentTab('daily'); // Default tab
+            }
+
+            switchParentTab(tab) {
+                // Style updates
+                document.getElementById('ptab-daily').className = tab === 'daily' ? "text-xs font-bold text-amber-400 border-b-2 border-amber-400 px-2 pb-1" : "text-xs font-bold text-gray-400 px-2 pb-1 hover:text-white";
+                document.getElementById('ptab-ied').className = tab === 'ied' ? "text-xs font-bold text-amber-400 border-b-2 border-amber-400 px-2 pb-1" : "text-xs font-bold text-gray-400 px-2 pb-1 hover:text-white";
+                
+                this.renderParentTab(tab);
+            }
+
+            renderParentTab(tab) {
+                const s = this.data.students.find(x => x.id === this.currentUser.childId);
+                const dailyContainer = document.getElementById('parent-journal-container');
+                const iedContainer = document.getElementById('parent-ied-container');
+                
+                if (tab === 'daily') {
+                    dailyContainer.classList.remove('hidden');
+                    iedContainer.classList.add('hidden');
+                    
+                    if(!s.todayJournal) {
+                        dailyContainer.innerHTML = `<div class="bg-black/20 rounded-xl p-8 text-center text-gray-500">Belum ada jurnal hari ini.</div>`;
+                        return;
+                    }
+                    
+                    if(s.todayJournal.approved) {
+                        dailyContainer.innerHTML = `<div class="bg-green-500/10 border border-green-500/30 rounded-xl p-6 text-center text-green-300 font-bold"><i class="fas fa-check-circle text-4xl mb-3 block"></i>Sudah Disetujui</div>`;
+                        return;
+                    }
+
+                    const j = s.todayJournal;
+                    dailyContainer.innerHTML = `
+                        <div class="bg-black/30 rounded-xl p-5 border border-white/10 space-y-3 mb-4 text-sm">
+                            <div class="flex justify-between border-b border-white/5 pb-2"><span>Puasa</span> <b class="capitalize">${j.puasa}</b></div>
+                            <div class="flex justify-between border-b border-white/5 pb-2"><span>Sholat</span> <b>${j.sholatCount} Waktu</b></div>
+                            <div class="flex justify-between border-b border-white/5 pb-2"><span>Tarawih</span> <b class="capitalize">${j.details.tarawihType}</b></div>
+                            <div class="pt-2 text-gray-400 text-xs">Akhlak: ${j.details.akhlak.join(', ') || '-'}</div>
+                        </div>
+                        <button onclick="app.approveJournal()" class="w-full bg-green-600 hover:bg-green-500 text-white py-3 rounded-xl font-bold shadow-lg"><i class="fas fa-check-circle mr-2"></i> Setujui</button>
+                    `;
+                } else {
+                    // IED REPORT TAB
+                    dailyContainer.classList.add('hidden');
+                    iedContainer.classList.remove('hidden');
+                    
+                    if (!s.idulFitriStory) {
+                         iedContainer.innerHTML = `<div class="bg-black/20 rounded-xl p-8 text-center text-gray-500">Ananda belum menulis laporan Idul Fitri.</div>`;
+                    } else {
+                         iedContainer.innerHTML = `
+                            <div class="bg-black/30 rounded-xl p-5 border border-white/10">
+                                <h4 class="text-amber-400 font-bold mb-2"><i class="fas fa-quote-left mr-2"></i>Cerita Ananda:</h4>
+                                <p class="text-sm text-gray-200 italic leading-relaxed">"${s.idulFitriStory}"</p>
+                            </div>
+                         `;
+                    }
+                }
+            }
+
+            approveJournal() {
+                const sIdx = this.data.students.findIndex(x => x.id === this.currentUser.childId);
+                this.data.students[sIdx].todayJournal.approved = true;
+                this.saveData();
+                this.renderParent();
+            }
+
+            // --- UTILS ---
+            switchTab(t) {
+                ['journal', 'materi', 'idulfitri'].forEach(x => document.getElementById(`tab-${x}`).classList.add('hidden'));
+                document.getElementById(`tab-${t}`).classList.remove('hidden');
+                document.getElementById(`tab-${t}`).classList.add('animate-fade-in');
+            }
+
+            showMateri(idx) {
+                const c = [
+                    {t:"Keutamaan Ramadhan", b:"Bulan Ramadhan adalah bulan di mana Al-Quran diturunkan. Pintu surga dibuka, pintu neraka ditutup, dan setan-setan dibelenggu."},
+                    {t:"Fiqih Puasa", b:"Niat puasa wajib dilakukan pada malam hari. Hal yang membatalkan puasa: Makan/minum dengan sengaja, muntah disengaja, dan haid/nifas."},
+                    {t:"Amalan Sunnah", b:"Memperbanyak sedekah, membaca Al-Quran (Tadarus), Sholat Tarawih, dan memberi makan orang yang berbuka puasa."},
+                    {t:"Zakat Fitrah", b:"Wajib dikeluarkan sebelum Sholat Idul Fitri. Besarannya 2,5 kg beras atau 3,5 liter makanan pokok per jiwa."},
+                    {t:"Idul Fitri", b:"Hari kemenangan! Disunnahkan mandi, memakai wangi-wangian, makan sebelum sholat Ied, dan saling memaafkan."}
+                ][idx];
+                document.getElementById('materi-content').innerHTML = `<div class="text-center max-w-lg z-10"><h3 class="text-2xl font-bold text-amber-400 mb-4">${c.t}</h3><p class="text-gray-200 leading-relaxed text-sm md:text-base">${c.b}</p></div>`;
+            }
+
+            saveData() { localStorage.setItem('ejurnal_data_final_v3', JSON.stringify(this.data)); }
+        }
+
+        const app = new RamadhanApp();
+    </script>
+</body>
+</html>
